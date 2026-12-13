@@ -1,105 +1,82 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#14243b">
-<meta name="description" content="حرر اختبارك - محرر الاختبارات">
-<title>حرر اختبارك | Test Editor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#14243b">
+<title>حرّر اختبارك | Test Editor</title>
 <style>
-:root{--navy:#14243b;--gold:#c6a15b;--bg:#f3f5f8;--card:#fff;--ink:#172338;--muted:#687589;--line:#e3e8ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif}
-header{background:linear-gradient(135deg,#14243b,#243d5c);color:white;padding:22px 18px 26px;border-radius:0 0 22px 22px}
-.top{display:flex;justify-content:space-between;align-items:center;gap:10px}.brand{font-size:12px;color:#e4c27e;letter-spacing:1px}
-h1{margin:18px 0 5px;font-size:27px}.sub{color:#d4dce7;font-size:13px}
-main{max-width:900px;margin:auto;padding:15px}.toolbar,.panel,.editor-card,.exam-card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:12px 0;box-shadow:0 4px 14px #14243b0a}
-.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button,.btn{border:0;border-radius:10px;padding:11px 14px;background:var(--navy);color:white;font:inherit;cursor:pointer}
-button.gold{background:var(--gold);color:#172338}button.light{background:#edf1f6;color:var(--navy)}button.danger{background:#a83c42}
-input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white;color:var(--ink)}
-label{display:block;font-size:13px;color:var(--muted);margin:9px 0 5px}
-h2{font-size:18px;margin:4px 0 12px}h3{font-size:15px;margin:0 0 8px}
-.small{font-size:12px;color:var(--muted)}.tile{padding:16px;text-align:right;background:white;border:1px solid var(--line);border-radius:13px;color:var(--ink)}
-.tile b{display:block;margin-bottom:5px;color:var(--navy)}.hidden{display:none!important}
-#paper{min-height:320px;background:white;border:1px solid #dce2e9;border-radius:9px;padding:18px;outline:none;line-height:1.8}
-#paper:empty:before{content:"ابدأ كتابة أسئلة الاختبار هنا...";color:#9aa4b2}
-select.inline,input.inline{width:auto;min-width:95px}
-footer{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px 30px}
-.exam-card{display:flex;justify-content:space-between;align-items:center;gap:10px}
-@media(min-width:650px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media print{header,main>.toolbar,.no-print,footer{display:none!important}body{background:white}main{max-width:none;padding:0}.editor-card{border:0;box-shadow:none}#paper{border:0}}
-</style>
-</head>
+:root{--n:#14243b;--g:#c6a15b;--bg:#eef1f5;--line:#dce3ec;--ink:#172338}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial}header{background:linear-gradient(135deg,#14243b,#29496c);color:white;padding:18px;border-radius:0 0 20px 20px}header h1{margin:12px 0 4px}main{max-width:1100px;margin:auto;padding:12px}.panel,.toolbar,.editor{background:white;border:1px solid var(--line);border-radius:13px;padding:12px;margin:10px 0;box-shadow:0 3px 12px #14243b0a}.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}button{border:0;border-radius:8px;padding:10px 12px;background:var(--n);color:white;font:inherit}button.light{background:#edf1f6;color:var(--n)}button.gold{background:var(--g);color:#172338}button.red{background:#a83c42}input,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;font:inherit;background:white}label{font-size:12px;color:#687589;display:block;margin:7px 0 4px}.tile{background:#fff;color:var(--n);border:1px solid var(--line);text-align:right;min-height:72px}.tile b{display:block;margin-bottom:4px}.small{font-size:12px;color:#687589}.hidden{display:none!important}.toolgroup{border:1px solid var(--line);border-radius:9px;padding:7px;margin:6px 0}.toolgroup button{padding:8px 10px}.inline{width:auto;max-width:140px;padding:8px}input[type=color]{width:40px;height:36px;padding:2px}#paper{min-height:720px;background:#fff;border:1px solid #ccd5df;padding:20mm;outline:none;line-height:1.8;overflow-wrap:anywhere}#paper:empty:before{content:"ابدأ كتابة أسئلة الاختبار هنا...";color:#9aa4b2}#paper table{border-collapse:collapse;width:100%;margin:10px 0}#paper td,#paper th{border:1px solid #333;padding:6px}.clock{background:linear-gradient(135deg,#14243b,#29496c);color:white;text-align:center;border-radius:13px;padding:16px}.time{font-size:clamp(32px,8vw,52px);font-weight:bold;font-variant-numeric:tabular-nums}.next{background:#f3f6fa;color:#172338;text-align:right;border-radius:9px;padding:10px;margin-top:10px}.badge{background:#e3f4e8;color:#176b37;border-radius:20px;padding:4px 8px;font-size:12px}.item{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}.modal{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:12px;z-index:10}.modal>div{background:white;border-radius:12px;padding:14px;width:min(560px,100%);max-height:90vh;overflow:auto}footer{text-align:center;color:#687589;font-size:12px;padding:20px}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}@media print{@page{size:A4;margin:18mm}header,main>.toolbar,#home,#saved,#schedule,.no-print,footer{display:none!important}body,main{background:white;margin:0;padding:0}.editor,.panel{border:0;box-shadow:none;padding:0}#paper{border:0;padding:0;min-height:0}}
+</style></head>
 <body>
-<header>
- <div class="top"><div class="brand">TEST EDITOR · OFFLINE</div><button class="gold" onclick="toggleLanguage()">العربية / EN</button></div>
- <h1 id="appTitle">✍️ حرر اختبارك</h1><div class="sub" id="tagline">محرر اختباراتك المدرسية — بسهولة واحتراف</div>
-</header>
+<header><div class="row" style="justify-content:space-between"><span style="color:#e8c982">TAHRIR TESTAK · OFFLINE</span><button class="gold" onclick="toggleLanguage()">العربية / EN</button></div><h1 id="appTitle">✍️ حرّر اختبارك</h1><div id="tagline">محرر اختباراتك المدرسية — مساحة عمل متكاملة</div></header>
 <main>
- <section id="home">
-  <div class="toolbar"><h2>مساحة العمل</h2><div class="grid">
-   <button class="tile" onclick="newExam()"><b>＋ اختبار جديد</b><span class="small">إنشاء اختبار</span></button>
-   <button class="tile" onclick="showSaved()"><b>▤ اختباراتي</b><span class="small">فتح المحفوظات</span></button>
-   <button class="tile" onclick="newExam(true)"><b>▧ قالب فارغ</b><span class="small">بدء من قالب</span></button>
-   <button class="tile" onclick="backup()"><b>⇩ نسخة احتياطية</b><span class="small">تصدير بياناتك</span></button>
-  </div></div>
-  <section class="panel"><h2>اختباراتي الأخيرة</h2><div id="recent" class="small">لا توجد اختبارات محفوظة بعد.</div></section>
- </section>
- <section id="saved" class="hidden">
-  <div class="row no-print"><button class="light" onclick="goHome()">رجوع</button><h2>الاختبارات المحفوظة</h2></div><div id="savedList"></div>
- </section>
- <section id="workspace" class="hidden">
-  <div class="toolbar no-print">
-   <div class="row"><button class="light" onclick="goHome()">الرئيسية</button><button class="gold" onclick="saveExam()">حفظ الآن</button><button onclick="window.print()">طباعة / PDF</button><button class="light" onclick="backup()">نسخة احتياطية</button></div>
-   <div class="small" id="saveStatus">الحفظ التلقائي مفعّل</div>
-  </div>
-  <div class="panel">
-   <h2>بيانات الاختبار</h2>
-   <div class="grid">
-    <div><label>عنوان الاختبار</label><input id="examName" placeholder="اختبار الفصل الدراسي"></div>
-    <div><label>المادة / Subject</label><input id="subject" placeholder="اللغة الإنجليزية"></div>
-    <div><label>الصف / Grade</label><input id="grade" placeholder="الصف التاسع"></div>
-    <div><label>المدة / Duration</label><input id="duration" placeholder="ساعة واحدة"></div>
-    <div><label>المدرسة</label><input id="school" placeholder="اسم المدرسة"></div>
-    <div><label>الدرجة الكلية</label><input id="total" placeholder="من 100"></div>
-   </div>
-  </div>
-  <div class="editor-card">
-   <h2>محرر الأسئلة</h2>
-   <div class="row no-print">
-    <select class="inline" id="fontName" onchange="format('fontName',this.value)"><option value="Tahoma">Tahoma</option><option value="Arial">Arial</option><option value="Times New Roman">Times New Roman</option></select>
-    <select class="inline" onchange="format('fontSize',this.value)"><option value="3">حجم عادي</option><option value="2">صغير</option><option value="4">كبير</option><option value="5">أكبر</option><option value="6">عنوان</option></select>
-    <button class="light" onclick="format('bold')"><b>B</b></button><button class="light" onclick="format('italic')"><i>I</i></button><button class="light" onclick="format('underline')"><u>U</u></button>
-    <button class="light" onclick="format('justifyRight')">يمين</button><button class="light" onclick="format('justifyCenter')">توسيط</button><button class="light" onclick="format('justifyLeft')">يسار</button>
-    <button class="light" onclick="format('insertUnorderedList')">• قائمة</button><button class="light" onclick="format('insertOrderedList')">١. ترقيم</button>
-    <button class="light" onclick="addQuestion()">＋ سؤال</button><button class="light" onclick="addTable()">جدول</button>
-   </div>
-   <div id="paper" contenteditable="true" spellcheck="true" oninput="scheduleSave()"></div>
-   <p class="small">تُحفظ التعديلات تلقائياً على هذا الجهاز أثناء الكتابة.</p>
-  </div>
- </section>
-</main>
-<footer>إعداد وتصميم: **أ. عبدالسلام الحكيم**<br>حرر اختبارك · Test Editor</footer>
+<section id="home">
+ <div class="clock"><div class="small" style="color:#e8d7ad">الوقت الحالي</div><div class="time" id="clock">--:--:--</div><div id="greg" class="small" style="color:white"></div><div id="hijri" class="small" style="color:#e8d7ad"></div><div class="next"><b>الاختبار القادم</b><div id="nextName">لا توجد اختبارات مجدولة</div><div id="nextInfo" class="small">أضف موعداً من جدول الاختبارات</div><span id="countdown" class="badge">بانتظار موعد</span></div></div>
+ <div class="toolbar"><h2>مساحة العمل</h2><div class="grid">
+ <button class="tile" onclick="newExam()"><b>＋ اختبار جديد</b><span class="small">إنشاء اختبار</span></button><button class="tile" onclick="showSaved()"><b>▤ اختباراتي</b><span class="small">المحفوظات</span></button><button class="tile" onclick="newExam(true)"><b>▧ قالب فارغ</b><span class="small">صفحة بيضاء</span></button><button class="tile" onclick="backup()"><b>⇩ نسخة احتياطية</b><span class="small">تصدير البيانات</span></button><button class="tile" onclick="showSchedule()"><b>◷ جدول الاختبارات</b><span class="small">مواعيد وتنبيهات</span></button><button class="tile" onclick="document.getElementById('homeFile').click()"><b>＋ فتح ملف من الهاتف</b><span class="small">HTML / TXT / PDF / صورة</span></button>
+ </div></div><div class="panel"><h3>اختباراتي الأخيرة</h3><div id="recent" class="small">لا توجد اختبارات محفوظة بعد.</div></div>
+</section>
+<section id="saved" class="hidden"><div class="row"><button class="light" onclick="goHome()">رجوع</button><h2>الاختبارات المحفوظة</h2></div><div id="savedList"></div></section>
+<section id="schedule" class="hidden"><div class="row"><button class="light" onclick="goHome()">رجوع</button><h2>جدول الاختبارات</h2></div><div class="panel"><h3>إضافة موعد</h3><div class="grid"><div><label>اسم الاختبار / المادة</label><input id="evName"></div><div><label>الصف</label><input id="evGrade"></div><div><label>التاريخ الميلادي</label><input id="evDate" type="date"></div><div><label>وقت البداية</label><input id="evTime" type="time"></div><div><label>الحصة</label><input id="evPeriod" placeholder="الحصة الثانية"></div><div><label>المدة بالدقائق</label><input id="evDuration" type="number" value="60"></div></div><div class="row" style="margin-top:10px"><button onclick="addEvent()">حفظ الموعد</button><button class="light" onclick="enableNotifications()">تفعيل الإشعارات</button></div><p class="small">يعرض التطبيق التاريخين الهجري والميلادي. التنبيه أثناء إغلاق التطبيق يحتاج إضافة إشعارات أندرويد الأصلية في إعدادات البناء.</p></div><div class="panel"><h3>المواعيد المسجلة</h3><div id="events"></div></div></section>
+<section id="workspace" class="hidden">
+ <div class="toolbar no-print"><div class="row"><button class="light" onclick="goHome()">الرئيسية</button><button class="gold" onclick="saveExam()">حفظ الآن</button><button onclick="print()">طباعة / PDF</button><button class="light" onclick="exportHTML()">تصدير HTML</button><button class="light" onclick="backup()">نسخة احتياطية</button></div><div id="saveStatus" class="small">الحفظ التلقائي مفعّل</div></div>
+ <div class="panel no-print"><h3>بيانات الاختبار</h3><div class="grid"><div><label>عنوان الاختبار</label><input id="examName"></div><div><label>المادة / Subject</label><input id="subject"></div><div><label>الصف / Grade</label><input id="grade"></div><div><label>المدة / Duration</label><input id="duration"></div><div><label>المدرسة</label><input id="school"></div><div><label>الدرجة الكلية</label><input id="total"></div></div></div>
+ <div class="editor"><h3 class="no-print">شريط أدوات التنسيق</h3><div class="no-print">
+ <div class="toolgroup row"><select class="inline" onchange="fmt('fontName',this.value)"><option>Tahoma</option><option>Arial</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select><select class="inline" onchange="fmt('fontSize',this.value)"><option value="3">حجم 12</option><option value="1">حجم 8</option><option value="2">حجم 10</option><option value="4">حجم 14</option><option value="5">حجم 18</option><option value="6">حجم 24</option><option value="7">حجم 36</option></select><button class="light" onclick="fmt('bold')"><b>B</b></button><button class="light" onclick="fmt('italic')"><i>I</i></button><button class="light" onclick="fmt('underline')"><u>U</u></button><button class="light" onclick="fmt('strikeThrough')">S̶</button><button class="light" onclick="fmt('superscript')">x²</button><button class="light" onclick="fmt('subscript')">x₂</button><label>لون الخط <input type="color" value="#172338" onchange="fmt('foreColor',this.value)"></label><label>تظليل <input type="color" value="#fff29a" onchange="fmt('hiliteColor',this.value)"></label></div>
+ <div class="toolgroup row"><button class="light" onclick="fmt('justifyRight')">يمين</button><button class="light" onclick="fmt('justifyCenter')">توسيط</button><button class="light" onclick="fmt('justifyLeft')">يسار</button><button class="light" onclick="fmt('justifyFull')">ضبط</button><button class="light" onclick="fmt('insertUnorderedList')">• تعداد</button><button class="light" onclick="fmt('insertOrderedList')">١. ترقيم</button><button class="light" onclick="fmt('indent')">زيادة مسافة</button><button class="light" onclick="fmt('outdent')">تقليل مسافة</button><button class="light" onclick="fmt('undo')">↶ تراجع</button><button class="light" onclick="fmt('redo')">↷ إعادة</button></div>
+ <div class="toolgroup row"><button class="light" onclick="question()">＋ سؤال</button><button class="light" onclick="heading()">عنوان</button><button class="light" onclick="tableInsert()">جدول</button><button class="light" onclick="insertHTML('<hr><p></p>')">خط فاصل</button><button class="light" onclick="shape('rect')">□ مستطيل</button><button class="light" onclick="shape('circle')">○ دائرة</button><button class="light" onclick="shape('arrow')">➜ سهم</button><button class="light" onclick="mathInsert()">معادلة</button><button class="light" onclick="symbols()">رموز</button><button class="light" onclick="document.getElementById('imgFile').click()">إدراج صورة</button></div>
+ <div class="toolgroup row"><button class="light" onclick="pageSetup()">إعداد الصفحة</button><button class="light" onclick="toggleBorder()">حدود الصفحة</button><button class="light" onclick="direction('rtl')">اتجاه عربي</button><button class="light" onclick="direction('ltr')">اتجاه إنجليزي</button><button class="light" onclick="document.getElementById('editorFile').click()">فتح ملف</button></div></div>
+ <div id="paper" contenteditable="true" spellcheck="true" oninput="scheduleSave()"></div><p class="small no-print">حدد النص أولاً ثم اختر أداة التنسيق. الحفظ التلقائي يعمل أثناء الكتابة.</p></div>
+</section></main>
+<input hidden id="homeFile" type="file" accept=".html,.htm,.txt,.pdf,image/*" onchange="importHome(event)"><input hidden id="editorFile" type="file" accept=".html,.htm,.txt,image/*" onchange="importEditor(event)"><input hidden id="imgFile" type="file" accept="image/*" onchange="insertImage(event)"><input hidden id="backupFile" type="file" accept=".json" onchange="restore(event)">
+<div id="modal" class="modal hidden"><div><div class="row" style="justify-content:space-between"><b id="modalTitle"></b><button class="red" onclick="closeModal()">إغلاق</button></div><div id="modalBody"></div></div></div>
+<footer>إعداد وتصميم: الأستاذ عبدالسلام الحكيم<br>حرّر اختبارك · Test Editor</footer>
 <script>
-const KEY='testEditorDB_v1';let db=loadDB(),activeId=null,saveTimer=null,english=false;
-function loadDB(){try{return JSON.parse(localStorage.getItem(KEY))||{exams:[]}}catch(e){return {exams:[]}}}
-function persist(){localStorage.setItem(KEY,JSON.stringify(db))}
-function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
-function show(id){['home','saved','workspace'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id))}
-function goHome(){show('home');renderRecent()}
-function newExam(blank=false){let x={id:uid(),name:'اختبار جديد',subject:'',grade:'',duration:'',school:'',total:'',content:blank?'':'<h2 style="text-align:center">اختبار</h2><p>اسم الطالب: ....................................　الشعبة: ............</p><p>السؤال الأول: </p><p>السؤال الثاني: </p>',updated:Date.now()};db.exams.unshift(x);activeId=x.id;persist();openExam(x.id)}
-function openExam(id){let x=db.exams.find(e=>e.id===id);if(!x)return;activeId=id;['examName','subject','grade','duration','school','total'].forEach(k=>document.getElementById(k).value=x[{examName:'name',subject:'subject',grade:'grade',duration:'duration',school:'school',total:'total'}[k]]||'');document.getElementById('paper').innerHTML=x.content||'';show('workspace')}
-function current(){return db.exams.find(e=>e.id===activeId)}
-function saveExam(){let x=current();if(!x)return;x.name=document.getElementById('examName').value||'اختبار بدون عنوان';['subject','grade','duration','school','total'].forEach(k=>x[k]=document.getElementById(k).value);x.content=document.getElementById('paper').innerHTML;x.updated=Date.now();persist();document.getElementById('saveStatus').textContent='✓ تم الحفظ محلياً';renderRecent()}
-function scheduleSave(){document.getElementById('saveStatus').textContent='جارٍ حفظ التعديلات...';clearTimeout(saveTimer);saveTimer=setTimeout(saveExam,500)}
+const KEY='testEditorDB_v1';let db=load(),activeId=null,timer=null,english=false;
+function load(){try{let d=JSON.parse(localStorage.getItem(KEY));return {exams:Array.isArray(d?.exams)?d.exams:[],events:Array.isArray(d?.events)?d.events:[]}}catch(e){return {exams:[],events:[]}}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){alert('مساحة التخزين ممتلئة؛ صدّر نسخة احتياطية واحذف بعض الصور أو الاختبارات.')}}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function show(s){['home','saved','workspace','schedule'].forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==s))}
+function goHome(){show('home');recent();nextEvent()}
+function newExam(blank=false){let x={id:id(),name:'اختبار جديد',subject:'',grade:'',duration:'',school:'',total:'',content:blank?'':'<h2 style="text-align:center">اختبار</h2><p>الجمهورية اليمنية — وزارة التربية والتعليم</p><p>اسم المدرسة: ........................ المادة: ................ الصف: ............</p><p>اسم الطالب: ........................ الشعبة: ............ الزمن: ............</p><hr><p><b>السؤال الأول:</b></p><p><b>السؤال الثاني:</b></p>',page:{size:'A4',orientation:'portrait',margin:18,border:false},updated:Date.now()};db.exams.unshift(x);activeId=x.id;persist();openExam(x.id)}
+function openExam(i){let x=db.exams.find(a=>a.id===i);if(!x)return;activeId=i;let m={examName:'name',subject:'subject',grade:'grade',duration:'duration',school:'school',total:'total'};Object.keys(m).forEach(k=>document.getElementById(k).value=x[m[k]]||'');paper.innerHTML=x.content||'';applyPage(x);show('workspace')}
+function current(){return db.exams.find(x=>x.id===activeId)}
+function saveExam(){let x=current();if(!x)return;x.name=examName.value||'اختبار بدون عنوان';['subject','grade','duration','school','total'].forEach(k=>x[k]=document.getElementById(k).value);x.content=paper.innerHTML;x.updated=Date.now();persist();saveStatus.textContent='✓ تم الحفظ محلياً';recent()}
+function scheduleSave(){saveStatus.textContent='جارٍ الحفظ...';clearTimeout(timer);timer=setTimeout(saveExam,450)}
 ['examName','subject','grade','duration','school','total'].forEach(k=>document.addEventListener('input',e=>{if(e.target.id===k)scheduleSave()}))
-function format(cmd,val){document.getElementById('paper').focus();document.execCommand(cmd,false,val||null);scheduleSave()}
-function addQuestion(){let p=document.getElementById('paper');p.focus();document.execCommand('insertHTML',false,'<p><b>السؤال:</b> ........................................................................</p>');scheduleSave()}
-function addTable(){let rows='<table border="1" cellpadding="6" style="border-collapse:collapse;width:100%"><tr><th>م</th><th>السؤال</th><th>الدرجة</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr></table><p></p>';document.getElementById('paper').focus();document.execCommand('insertHTML',false,rows);scheduleSave()}
-function showSaved(){show('saved');let el=document.getElementById('savedList');el.innerHTML='';if(!db.exams.length){el.textContent='لا توجد اختبارات محفوظة.';return}db.exams.forEach(x=>{let d=document.createElement('div');d.className='exam-card';let info=document.createElement('div');info.innerHTML='<b></b><div class="small"></div>';info.querySelector('b').textContent=x.name;info.querySelector('.small').textContent=(x.subject||'دون مادة')+' · '+new Date(x.updated).toLocaleString();let actions=document.createElement('div');actions.className='row';let edit=document.createElement('button');edit.textContent='فتح';edit.onclick=()=>openExam(x.id);let del=document.createElement('button');del.textContent='حذف';del.className='danger';del.onclick=()=>{if(confirm('حذف هذا الاختبار؟')){db.exams=db.exams.filter(a=>a.id!==x.id);persist();showSaved()}};actions.append(edit,del);d.append(info,actions);el.append(d)})}
-function renderRecent(){let el=document.getElementById('recent');el.innerHTML='';if(!db.exams.length){el.textContent='لا توجد اختبارات محفوظة بعد.';return}db.exams.slice(0,4).forEach(x=>{let b=document.createElement('button');b.className='light';b.style.margin='4px';b.textContent=x.name;b.onclick=()=>openExam(x.id);el.append(b)})}
-function backup(){let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='test-editor-backup.json';a.click();URL.revokeObjectURL(a.href)}
-function toggleLanguage(){english=!english;document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';document.getElementById('appTitle').textContent=english?'✍️ Test Editor':'✍️ حرر اختبارك';document.getElementById('tagline').textContent=english?'Create, edit and save your exams offline':'محرر اختباراتك المدرسية — بسهولة واحتراف'}
-renderRecent();
-</script>
-</body></html>
+function fmt(c,v){paper.focus();document.execCommand(c,false,v||null);scheduleSave()}
+function insertHTML(s){paper.focus();document.execCommand('insertHTML',false,s);scheduleSave()}
+function question(){insertHTML('<p><b>السؤال:</b> ....................................................................</p>')}
+function heading(){insertHTML('<h2 style="text-align:center">عنوان القسم</h2>')}
+function tableInsert(){insertHTML('<table><tr><th>م</th><th>السؤال</th><th>الدرجة</th></tr><tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr></table><p></p>')}
+function shape(t){let s=t==='rect'?'<svg width="180" height="75"><rect x="3" y="3" width="174" height="69" fill="none" stroke="#2563eb" stroke-width="3"/></svg>':t==='circle'?'<svg width="100" height="100"><circle cx="50" cy="50" r="44" fill="none" stroke="#2563eb" stroke-width="3"/></svg>':'<svg width="180" height="55"><path d="M5 27 H160 M140 8 L160 27 L140 46" fill="none" stroke="#2563eb" stroke-width="4"/></svg>';insertHTML('<p>'+s+'</p>')}
+function mathInsert(){let s=prompt('اكتب المعادلة الرياضية:','x² + y² = z²');if(s)insertHTML('<span style="font:20px Georgia;direction:ltr;display:inline-block">'+esc(s)+'</span>')}
+function symbols(){let a=['√','∑','∫','π','÷','×','±','≠','≤','≥','∞','°','α','β','θ','Δ','→','←','✓','✗'];openModal('إدراج رمز','<div class="row">'+a.map(x=>'<button class="light" onclick="putSymbol('+JSON.stringify(x)+')">'+x+'</button>').join('')+'</div>')}
+function putSymbol(s){closeModal();insertHTML(esc(s))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function insertImage(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>insertHTML('<img src="'+r.result+'" style="max-width:100%;height:auto">');r.readAsDataURL(f);e.target.value=''}
+function direction(d){paper.dir=d;scheduleSave()}
+function pageSetup(){let p=current()?.page||{};openModal('إعداد الصفحة',`<label>حجم الورق</label><select id="psize"><option ${p.size==='A4'?'selected':''}>A4</option><option ${p.size==='A5'?'selected':''}>A5</option><option ${p.size==='Letter'?'selected':''}>Letter</option></select><label>الاتجاه</label><select id="porient"><option value="portrait" ${p.orientation!=='landscape'?'selected':''}>عمودي</option><option value="landscape" ${p.orientation==='landscape'?'selected':''}>أفقي</option></select><label>الهامش بالملليمتر</label><input id="pmargin" type="number" min="5" max="40" value="${p.margin||18}"><button onclick="savePage()">تطبيق</button>`)}
+function savePage(){let x=current();x.page={size:psize.value,orientation:porient.value,margin:Number(pmargin.value)||18,border:x.page?.border||false};applyPage(x);persist();closeModal()}
+function applyPage(x){paper.style.minHeight=x.page?.orientation==='landscape'?'500px':'720px';paper.style.padding=(x.page?.margin||18)+'mm';paper.style.border=x.page?.border?'3px double #14243b':'1px solid #ccd5df'}
+function toggleBorder(){let x=current();x.page=x.page||{};x.page.border=!x.page.border;applyPage(x);saveExam()}
+function showSaved(){show('saved');savedList.innerHTML='';if(!db.exams.length){savedList.textContent='لا توجد اختبارات محفوظة.';return}db.exams.forEach(x=>{let d=document.createElement('div');d.className='item';let info=document.createElement('div'),b=document.createElement('b'),s=document.createElement('div');b.textContent=x.name;s.className='small';s.textContent=(x.subject||'دون مادة')+' · '+new Date(x.updated).toLocaleString();info.append(b,s);let a=document.createElement('div'),o=document.createElement('button'),del=document.createElement('button');o.textContent='فتح';o.onclick=()=>openExam(x.id);del.textContent='حذف';del.className='red';del.onclick=()=>{if(confirm('حذف الاختبار؟')){db.exams=db.exams.filter(y=>y.id!==x.id);persist();showSaved()}};a.append(o,del);d.append(info,a);savedList.append(d)})}
+function recent(){const recentBox=document.getElementById('recent');recentBox.innerHTML='';if(!db.exams.length){recentBox.textContent='لا توجد اختبارات محفوظة بعد.';return}db.exams.slice(0,4).forEach(x=>{let b=document.createElement('button');b.className='light';b.textContent=x.name;b.onclick=()=>openExam(x.id);recentBox.append(b)})}
+function backup(){download(JSON.stringify(db,null,2),'tahrir-testak-backup.json','application/json')}
+function download(s,n,t){let u=URL.createObjectURL(new Blob([s],{type:t})),a=document.createElement('a');a.href=u;a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(u),1200)}
+function exportHTML(){saveExam();let x=current();download('<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>'+esc(x.name)+'</title><style>body{font-family:Tahoma;padding:20px;line-height:1.8}table{border-collapse:collapse;width:100%}td,th{border:1px solid;padding:6px}</style><h2>'+esc(x.name)+'</h2>'+x.content,(x.name||'exam')+'.html','text/html')}
+function restore(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!Array.isArray(d.exams))throw 0;db={exams:d.exams,events:Array.isArray(d.events)?d.events:[]};persist();recent();alert('تم استرجاع النسخة')}catch(z){alert('ملف النسخة غير صالح')}};r.readAsText(f);e.target.value=''}
+function importHome(e){let f=e.target.files[0];if(!f)return;if(f.name.toLowerCase().endsWith('.pdf')){let u=URL.createObjectURL(f);openModal('معاينة PDF','<iframe style="width:100%;height:70vh;border:0" src="'+u+'"></iframe>');e.target.value='';return}newExam(true);readIntoPaper(f);e.target.value=''}
+function importEditor(e){let f=e.target.files[0];if(f)readIntoPaper(f);e.target.value=''}
+function readIntoPaper(f){let r=new FileReader();r.onload=()=>{if(f.type.startsWith('image/'))insertHTML('<img src="'+r.result+'" style="max-width:100%">');else paper.innerHTML=f.name.match(/\\.html?$/i)?r.result:'<pre>'+esc(r.result)+'</pre>';scheduleSave()};if(f.type.startsWith('image/'))r.readAsDataURL(f);else r.readAsText(f)}
+function showSchedule(){show('schedule');renderEvents()}
+function addEvent(){let name=evName.value.trim();if(!name||!evDate.value||!evTime.value){alert('أدخل اسم الاختبار والتاريخ والوقت');return}db.events.push({id:id(),name,grade:evGrade.value,date:evDate.value,time:evTime.value,period:evPeriod.value,duration:evDuration.value||60,alerted:false});db.events.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time));persist();renderEvents();nextEvent();alert('تم حفظ الموعد')}
+function eventDate(e){return new Date(e.date+'T'+e.time+':00')}
+function renderEvents(){events.innerHTML='';if(!db.events.length){events.textContent='لا توجد مواعيد مسجلة.';return}db.events.forEach(e=>{let d=document.createElement('div');d.className='item';let t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('div');b.textContent=e.name;s.className='small';let h='';try{h=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{dateStyle:'full'}).format(eventDate(e))}catch(z){}s.textContent=e.date+' · '+e.time+' · '+h+' · '+(e.grade||'');t.append(b,s);let q=document.createElement('button');q.className='red';q.textContent='حذف';q.onclick=()=>{db.events=db.events.filter(x=>x.id!==e.id);persist();renderEvents();nextEvent()};d.append(t,q);events.append(d)})}
+function nextEvent(){let now=new Date(),x=db.events.map(e=>({...e,dt:eventDate(e)})).filter(e=>e.dt>=now).sort((a,b)=>a.dt-b.dt)[0];if(!document.getElementById('nextName'))return;if(!x){nextName.textContent='لا توجد اختبارات قادمة';nextInfo.textContent='أضف موعداً من جدول الاختبارات';countdown.textContent='بانتظار موعد';return}nextName.textContent=x.name;nextInfo.textContent=x.date+' · '+x.time+' · '+(x.grade||'')+' · '+(x.period||'');let ms=x.dt-now,days=Math.floor(ms/86400000),hours=Math.floor(ms%86400000/3600000),mins=Math.floor(ms%3600000/60000);countdown.textContent='متبقي '+days+' يوم و'+hours+' ساعة و'+mins+' دقيقة'}
+async function enableNotifications(){if(!('Notification'in window)){alert('الإشعارات غير مدعومة');return}let p=await Notification.requestPermission();alert(p==='granted'?'تم السماح بالإشعارات أثناء تشغيل التطبيق':'لم يتم السماح بالإشعارات')}
+function alerts(){let now=new Date();db.events.forEach(e=>{let diff=eventDate(e)-now;if(!e.alerted&&diff>0&&diff<=15*60000){if('Notification'in window&&Notification.permission==='granted')new Notification('موعد اختبار قريب',{body:e.name+' — '+e.time});e.alerted=true;persist()}})}
+function clockTick(){let n=new Date();clock.textContent=n.toLocaleTimeString('en-GB',{hour12:false});greg.textContent=new Intl.DateTimeFormat('ar-YE',{dateStyle:'full'}).format(n);try{hijri.textContent=new Intl.DateTimeFormat('ar-SA-u-ca-islamic',{dateStyle:'full'}).format(n)}catch(e){}nextEvent();alerts()}
+function openModal(t,b){modalTitle.textContent=t;modalBody.innerHTML=b;modal.classList.remove('hidden')}function closeModal(){modal.classList.add('hidden');modalBody.innerHTML=''}
+function toggleLanguage(){english=!english;document.documentElement.lang=english?'en':'ar';document.documentElement.dir=english?'ltr':'rtl';appTitle.textContent=english?'✍️ Test Editor':'✍️ حرّر اختبارك';tagline.textContent=english?'Create, edit and save exams offline':'محرر اختباراتك المدرسية — مساحة عمل متكاملة'}
+backupFile.addEventListener('change',restore);recent();clockTick();setInterval(clockTick,1000);window.addEventListener('beforeunload',()=>{if(activeId)saveExam()});
+</script></body></html>
