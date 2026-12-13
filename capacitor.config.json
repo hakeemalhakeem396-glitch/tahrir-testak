@@ -1,0 +1,8 @@
+{
+  "appId": "com.alhakeem.testeditor",
+  "appName": "حرر اختبارك",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
