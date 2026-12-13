@@ -328,5 +328,80 @@ openExam=function(id){originalOpenExam(id);const x=currentExam();if(x&&x.page&&x
     });
   });
 })();
-</script>
- </body></html>
+ </script>
+<!-- الساعة العقربية الزجاجية الملكية -->
+<style>
+.royal-clock-wrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px auto 18px}
+.royal-clock-face{position:relative;width:min(78vw,310px);aspect-ratio:1;border-radius:50%;overflow:hidden;
+ background:radial-gradient(circle at 34% 27%,#34436c 0,#202b50 35%,#111a35 72%,#090f20 100%);
+ border:8px solid #c6a15b;box-shadow:0 0 0 3px #ead7aa,0 12px 30px #0007,inset 0 0 22px #0009,inset 0 0 0 2px #f7e8c2}
+.royal-clock-face:before{content:"";position:absolute;inset:3%;border-radius:50%;border:1px solid #f6e6c277;box-shadow:inset 0 0 18px #ffffff16;pointer-events:none}
+.royal-clock-face:after{content:"";position:absolute;left:9%;top:5%;width:48%;height:23%;border-radius:50%;background:linear-gradient(150deg,#ffffff42,#ffffff05 70%);transform:rotate(-28deg);filter:blur(2px);pointer-events:none}
+.royal-clock-brand{position:absolute;top:17%;left:0;width:100%;text-align:center;color:#e8d5a8;font:700 10px Tahoma,Arial;letter-spacing:2px}
+.royal-clock-number{position:absolute;z-index:2;transform:translate(-50%,-50%);color:#f8edcf;font:bold clamp(13px,4vw,19px) Georgia,serif;text-shadow:0 1px 4px #000;pointer-events:none}
+.royal-clock-mark{position:absolute;left:50%;top:50%;width:2px;background:#ead7aa;border-radius:2px;transform-origin:50% 0;z-index:1}
+.royal-clock-hand{position:absolute;left:50%;top:50%;z-index:4;border-radius:8px;transform-origin:50% 100%;box-shadow:0 1px 4px #0008}
+.royal-hour{width:6px;height:25%;margin-left:-3px;margin-top:-25%;background:linear-gradient(90deg,#8e6a2f,#f7dfa0 45%,#b68a43)}
+.royal-minute{width:4px;height:34%;margin-left:-2px;margin-top:-34%;background:linear-gradient(90deg,#9a7435,#fff0b5 50%,#bd914b)}
+.royal-second{width:2px;height:38%;margin-left:-1px;margin-top:-38%;background:#e9bd69;z-index:5}
+.royal-clock-center{position:absolute;left:50%;top:50%;width:15px;height:15px;transform:translate(-50%,-50%);z-index:7;border-radius:50%;background:radial-gradient(circle at 35% 30%,#53617b,#14243b 65%);border:3px solid #c6a15b;box-shadow:0 0 0 2px #f2dfb5}
+.royal-clock-name{position:absolute;z-index:3;left:8%;right:8%;top:50%;transform:translateY(-50%);text-align:center;white-space:nowrap;color:#fff;font:bold clamp(10px,3.1vw,15px) Georgia,serif;letter-spacing:.25px;text-shadow:0 2px 5px #000;pointer-events:none}
+.royal-clock-caption{color:#ead8b1;font-size:12px;font-weight:bold;letter-spacing:1px}
+@media(max-width:380px){.royal-clock-face{width:min(76vw,280px)}.royal-clock-name{font-size:10px}}
+</style>
+<script>
+(function(){
+ 'use strict';
+ const host=document.querySelector('#home .clock');
+ if(!host || host.querySelector('.royal-clock-wrap')) return;
+ const wrap=document.createElement('div');
+ wrap.className='royal-clock-wrap';
+ wrap.setAttribute('role','img');
+ wrap.setAttribute('aria-label','ساعة عقربية ملكية');
+ wrap.innerHTML='<div class="royal-clock-face" id="royalClockFace">'+
+  '<div class="royal-clock-brand">TAHRIR TESTAK</div>'+
+  '<div class="royal-clock-name">Abdu Salam Al Hakeem</div>'+
+  '<div class="royal-clock-hand royal-hour" id="royalHour"></div>'+
+  '<div class="royal-clock-hand royal-minute" id="royalMinute"></div>'+
+  '<div class="royal-clock-hand royal-second" id="royalSecond"></div>'+
+  '<div class="royal-clock-center"></div></div>'+
+  '<div class="royal-clock-caption">الساعة الملكية</div>';
+ const digital=host.querySelector('#clock');
+ if(digital) digital.parentNode.insertBefore(wrap,digital);
+ else host.insertBefore(wrap,host.firstChild);
+ const face=wrap.querySelector('#royalClockFace');
+ for(let i=1;i<=12;i++){
+  const a=(i*30-90)*Math.PI/180,r=40;
+  const n=document.createElement('span');
+  n.className='royal-clock-number';n.textContent=String(i);
+  n.style.left=(50+Math.cos(a)*r)+'%';
+  n.style.top=(50+Math.sin(a)*r)+'%';
+  face.appendChild(n);
+ }
+ const marks=[];
+ for(let i=0;i<60;i++){
+  const mark=document.createElement('i');
+  mark.className='royal-clock-mark';
+  mark.style.height=i%5===0?'5%':'2.5%';
+  mark.style.width=i%5===0?'3px':'1.5px';
+  mark.style.transform='translate(-50%,-50%) rotate('+(i*6)+'deg) translateY(-'+(face.clientWidth*.445)+'px)';
+  if(i%5===0) mark.style.background='#f3dfad';
+  face.appendChild(mark);marks.push(mark);
+ }
+ function resizeMarks(){
+  const radius=face.clientWidth*.445;
+  marks.forEach((mark,i)=>mark.style.transform='translate(-50%,-50%) rotate('+(i*6)+'deg) translateY(-'+radius+'px)');
+ }
+ function update(){
+  const d=new Date(),s=d.getSeconds()+d.getMilliseconds()/1000;
+  const m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+  wrap.querySelector('#royalHour').style.transform='rotate('+(h*30)+'deg)';
+  wrap.querySelector('#royalMinute').style.transform='rotate('+(m*6)+'deg)';
+  wrap.querySelector('#royalSecond').style.transform='rotate('+(s*6)+'deg)';
+ }
+ update();window.setInterval(update,250);
+ window.addEventListener('resize',resizeMarks);
+ if(window.ResizeObserver)new ResizeObserver(resizeMarks).observe(face);
+ setTimeout(resizeMarks,80);
+})();
+</script>   </body></html>
