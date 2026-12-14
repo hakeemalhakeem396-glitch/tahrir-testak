@@ -262,16 +262,7 @@ const originalOpenExam=openExam;
 openExam=function(id){originalOpenExam(id);const x=currentExam();if(x&&x.page&&x.page.background)$('paper').style.background=x.page.background;else $('paper').style.background='#fff';teZoom=100;$('paper').style.zoom='1';$('zoomLabel').textContent='100%';$('workspace').classList.remove('immersive');$('focusModeBtn').textContent='⛶ ملء الشاشة'};
 
 </script>
-(function(){
-  'use strict';
-  const host=document.querySelector('#home .clock');
-  if(!host || host.querySelector('.royal-clock-wrap')) return;
 
-  const clock=document.createElement('div');
-  clock.className='royal-clock-wrap';
-  clock.setAttribute('role','img');
-  clock.setAttribute('aria-label','ساعة عقربية ملكية');
-  clock.innerHTML=
     '<div class="royal-clock-face" id="royalClockFace">'+
       '<div class="royal-clock-brand">TAHRIR TESTAK</div>'+
       '<div class="royal-clock-hand royal-hour" id="royalHour"></div>'+
@@ -280,54 +271,7 @@ openExam=function(id){originalOpenExam(id);const x=currentExam();if(x&&x.page&&x
       '<div class="royal-clock-center"><span>Abdu Salam<br>Al Hakeem</span></div>'+
     '</div><div class="royal-clock-caption">الساعة الملكية</div>';
 
-  const digital=host.querySelector('#clock');
-  if(digital) digital.parentNode.insertBefore(clock,digital);
-  else host.insertBefore(clock,host.firstChild);
-
-  const face=clock.querySelector('#royalClockFace');
-  for(let i=1;i<=12;i++){
-    const a=(i*30-90)*Math.PI/180;
-    const r=42;
-    const n=document.createElement('span');
-    n.className='royal-clock-number';
-    n.textContent=String(i);
-    n.style.left=(50+Math.cos(a)*r)+'%';
-    n.style.top=(50+Math.sin(a)*r)+'%';
-    face.appendChild(n);
-  }
-  for(let i=0;i<60;i++){
-    if(i%5===0) continue;
-    const a=i*6;
-    const mark=document.createElement('i');
-    mark.className='royal-clock-mark';
-    mark.style.height='3.2%';
-    mark.style.transform='translate(-50%,-50%) rotate('+a+'deg) translateY(-145px)';
-    /* نسبة الإزاحة أدناه تُضبط تلقائياً مع حجم الساعة */
-    mark.style.transform='translate(-50%,-50%) rotate('+a+'deg) translateY(-'+(face.clientWidth*.445)+'px)';
-    face.appendChild(mark);
-  }
-
-  function update(){
-    const d=new Date();
-    const s=d.getSeconds()+d.getMilliseconds()/1000;
-    const m=d.getMinutes()+s/60;
-    const h=(d.getHours()%12)+m/60;
-    const hour=clock.querySelector('#royalHour');
-    const minute=clock.querySelector('#royalMinute');
-    const second=clock.querySelector('#royalSecond');
-    if(hour) hour.style.transform='rotate('+(h*30)+'deg)';
-    if(minute) minute.style.transform='rotate('+(m*6)+'deg)';
-    if(second) second.style.transform='rotate('+(s*6)+'deg)';
-  }
-  update();
-  window.setInterval(update,250);
-  window.addEventListener('resize',function(){
-    face.querySelectorAll('.royal-clock-mark').forEach((mark,i)=>{
-      const minuteIndex=i<0?0:i;
-      mark.style.transform='translate(-50%,-50%) rotate('+((minuteIndex+(Math.floor(minuteIndex/5)))*6)+'deg) translateY(-'+(face.clientWidth*.445)+'px)';
-    });
-  });
-})();
+    
  </script>
 <!-- الساعة العقربية الزجاجية الملكية -->
 <style>
