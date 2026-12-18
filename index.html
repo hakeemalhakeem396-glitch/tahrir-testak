@@ -145,13 +145,47 @@ header h1{letter-spacing:.2px;text-shadow:0 2px 12px #0005}
    <div class="ribbon-tabs" id="ribbonTabs">
     <button class="active" data-ribbon="text">النص</button><button data-ribbon="insert">إدراج</button><button data-ribbon="design">التصميم</button><button data-ribbon="math">الرياضيات</button><button data-ribbon="review">مراجعة</button><button data-ribbon="view">عرض</button>
    </div>
-   <div class="ribbon-tools" id="ribbonTools">
-    <select id="proFont"><option>Tahoma</option><option>Arial</option><option>Amiri</option><option>Lateef</option><option>Times New Roman</option><option>Georgia</option><option>Verdana</option><option>Courier New</option></select>
-    <select id="proSize"><option value="12">12</option><option value="14" selected>14</option><option value="16">16</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="28">28</option><option value="36">36</option><option value="48">48</option></select>
-    <button data-procmd="bold"><b>عريض</b></button><button data-procmd="italic"><i>مائل</i></button><button data-procmd="underline"><u>تسطير</u></button><button data-procmd="strikeThrough">يتوسطه خط</button>
-    <label>لون <input type="color" id="proColor" value="#172338"></label><label>تعبئة <input type="color" id="proFill" value="#fff2c6"></label>
-    <button id="zoomOutBtn">−</button><span id="zoomLabel" class="small" style="color:#fff">100%</span><button id="zoomInBtn">＋</button>
-   </div>
+   
+<div class="ribbon-tools" id="proTools">
+  <select id="proFont">
+    <option>Tahoma</option>
+    <option>Arial</option>
+    <option>Amiri</option>
+    <option>Lateef</option>
+    <option>Times New Roman</option>
+    <option>Georgia</option>
+    <option>Verdana</option>
+    <option>Courier New</option>
+  </select>
+
+  <select id="proSize">
+    <option value="12">12</option>
+    <option value="14" selected>14</option>
+    <option value="16">16</option>
+    <option value="18">18</option>
+    <option value="20">20</option>
+    <option value="24">24</option>
+    <option value="28">28</option>
+    <option value="36">36</option>
+    <option value="48">48</option>
+  </select>
+
+  <button data-procmd="bold">عريض</button>
+  <button data-procmd="italic">مائل</button>
+  <button data-procmd="underline">تسطير</button>
+  <button data-procmd="strikeThrough">يتوسطه خط</button>
+
+  <label>لون <input type="color" id="proColor" value="#172338"></label>
+  <label>تعبئة <input type="color" id="proFill" value="#fff2c6"></label>
+
+  <button id="zoomOutBtn">−</button>
+  <span id="zoomLabel" class="small" style="color:#fff">100%</span>
+  <button id="zoomInBtn">＋</button>
+</div>
+
+<div class="ribbon-tools" id="ribbonTools"></div>
+
+    
   </div>
   <div class="no-print">
    <div class="toolgroup"><button class="light" id="undoQuick">↶ تراجع</button><button class="light" id="redoQuick">↷ إعادة</button><button class="light" id="lineRuleBtn">إدراج سطر</button><label>تباعد الأسطر <select class="inline" id="lineSpace"><option value="1">مفرد</option><option value="1.15">1.15</option><option value="1.5" selected>1.5</option><option value="2">مزدوج</option><option value="2.5">2.5</option></select></label><label>لغة التدقيق <select class="inline" id="spellLang"><option value="ar">العربية</option><option value="en">English</option></select></label><button class="light" id="spellToggle">تشغيل التدقيق</button></div>
