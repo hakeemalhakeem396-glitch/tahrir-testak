@@ -98,19 +98,74 @@ header h1{letter-spacing:.2px;text-shadow:0 2px 12px #0005}
 </header>
 <main>
 <section id="home">
- <div class="clock"><div class="small" style="color:#ead8b1">الوقت الحالي</div><div class="time" id="clock">--:--:--</div><div id="greg" class="small" style="color:white"></div><div id="hijri" class="small" style="color:#ead8b1"></div>
-  <div class="next"><b>الاختبار القادم</b><div id="nextName">لا توجد اختبارات مجدولة</div><div id="nextInfo" class="small" style="color:#e1e8f0">أضف موعداً من جدول الاختبارات</div><span id="countdown" class="badge">بانتظار موعد</span></div>
+
+ <div class="panel" style="background:linear-gradient(135deg,#14243b,#29496c);color:white;border:2px solid #c6a15b;padding:20px;text-align:center;border-radius:18px">
+  <div style="font-size:13px;color:#ead8b1">مرحباً بك في عالم الإبداع</div>
+  <h2 style="color:#fff;font-size:25px;margin:10px 0">حرّر اختبارك</h2>
+  <div style="color:#ead8b1;font-size:13px">منصة إعداد وتحرير الاختبارات المدرسية</div>
+  <div style="margin-top:12px;font-size:12px;color:#fff">إعداد وتصميم: الأستاذ عبدالسلام الحكيم</div>
  </div>
- <div class="toolbar"><h2>مساحة العمل</h2><div class="grid">
-  <button class="tile" id="newBtn"><b>＋ اختبار جديد</b><span>إنشاء اختبار منظم</span></button>
-  <button class="tile" id="savedBtn"><b>▤ اختباراتي</b><span>فتح وتعديل المحفوظات</span></button>
-  <button class="tile" id="blankBtn"><b>▧ قالب فارغ</b><span>صفحة بيضاء بالكامل</span></button>
-  <button class="tile" id="backupBtn"><b>⇩ نسخة احتياطية</b><span>تصدير جميع بياناتك</span></button>
-  <button class="tile" id="scheduleBtn"><b>◷ جدول الاختبارات</b><span>المواعيد والتنبيهات</span></button>
-  <button class="tile" id="openFileBtn"><b>＋ فتح ملف</b><span>HTML أو TXT أو صورة أو PDF</span></button>
- </div></div>
- <div class="panel"><div class="section-title"><h3>اختباراتي الأخيرة</h3><span class="small" id="examCount"></span></div><div id="recent" class="small">لا توجد اختبارات محفوظة بعد.</div></div>
+
+ <div class="clock">
+  <div class="small" style="color:#ead8b1">الوقت الحالي</div>
+  <div class="time" id="clock">--:--:--</div>
+  <div id="greg" class="small" style="color:white"></div>
+  <div id="hijri" class="small" style="color:#ead8b1"></div>
+  <div class="next">
+   <b>الاختبار القادم</b>
+   <div id="nextName">لا توجد اختبارات مجدولة</div>
+   <div id="nextInfo" class="small" style="color:#e1e8f0">أضف موعداً من جدول الاختبارات</div>
+   <span id="countdown" class="badge">بانتظار موعد</span>
+  </div>
+ </div>
+
+ <div class="panel">
+  <h2>✦ لوحة التحكم الرئيسية</h2>
+  <p class="small">كل أدواتك التعليمية في مكان واحد</p>
+
+  <div class="grid">
+   <button class="tile" id="newBtn">
+    <b>✚ اختبار جديد</b>
+    <span>إنشاء اختبار احترافي</span>
+   </button>
+
+   <button class="tile" id="savedBtn">
+    <b>▤ اختباراتي</b>
+    <span>فتح وتعديل الاختبارات المحفوظة</span>
+   </button>
+
+   <button class="tile" id="blankBtn">
+    <b>▧ قالب فارغ</b>
+    <span>ابدأ بصفحة بيضاء</span>
+   </button>
+
+   <button class="tile" id="openFileBtn">
+    <b>📂 فتح ملف</b>
+    <span>فتح ملفاتك داخل التطبيق</span>
+   </button>
+
+   <button class="tile" id="scheduleBtn">
+    <b>◷ جدول الاختبارات</b>
+    <span>تنظيم المواعيد والاختبارات</span>
+   </button>
+
+   <button class="tile" id="backupBtn">
+    <b>⇩ نسخة احتياطية</b>
+    <span>حماية بياناتك وتصديرها</span>
+   </button>
+  </div>
+ </div>
+
+ <div class="panel">
+  <div class="section-title">
+   <h3>▣ اختباراتي الأخيرة</h3>
+   <span class="badge" id="examCount"></span>
+  </div>
+  <div id="recent" class="small">لا توجد اختبارات محفوظة بعد.</div>
+ </div>
+
 </section>
+
 
 <section id="saved" class="hidden">
  <div class="row"><button class="light" data-home>رجوع</button><h2>الاختبارات المحفوظة</h2></div>
