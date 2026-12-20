@@ -289,7 +289,35 @@ function showSection(name){['home','saved','workspace','schedule'].forEach(x=>$(
 function goHome(){if(activeId)saveExam();$('workspace').classList.remove('immersive');$('focusModeBtn').textContent='⛶ ملء الشاشة';showSection('home');renderRecent();updateNextEvent()}
 function currentExam(){return db.exams.find(x=>x.id===activeId)}
 function newExam(blank=false){const x={id:makeId(),name:'اختبار جديد',subject:'',grade:'',duration:'',school:'',total:'',content:blank?'':'<h2 style="text-align:center">اختبار</h2><p style="text-align:center">الجمهورية اليمنية — وزارة التربية والتعليم</p><p>اسم المدرسة: .................... المادة: .................... الصف: ............</p><p>اسم الطالب: ........................ الشعبة: ............ الزمن: ............</p><hr><p><b>السؤال الأول:</b></p><p><b>السؤال الثاني:</b></p>',page:{size:'A4',orientation:'portrait',margin:18,border:false},updated:Date.now()};db.exams.unshift(x);activeId=x.id;persist();openExam(x.id)}
-function openExam(id){const x=db.exams.find(a=>a.id===id);if(!x)return;activeId=id;[['examName','name'],['subject','subject'],['grade','grade'],['duration','duration'],['school','school'],['total','total']].forEach(([a,b])=>$(a).value=x[b]??'');$('paper').innerHTML=x.content||'';$('paper').dir=x.direction||'rtl';applyPage(x);$('paper').style.background=x.page&&x.page.background?x.page.background:'#fff';if(typeof teZoom!=='undefined'){teZoom=100;$('paper').style.zoom='1';$('paper').style.width='100%';$('zoomLabel').textContent='100%'}showSection('workspace');$('workspace').classList.add('immersive');$('focusModeBtn').textContent='⤢ إنهاء ملء الشاشة';$('saveStatus').textContent='تم فتح الاختبار — الحفظ التلقائي مفعّل'}
+function openExam(id){
+  const x=db.exams.find(a=>a.id===id);
+  if(!x)return;
+
+  activeId=id;
+
+  [['examName','name'],['subject','subject'],['grade','grade'],
+   ['duration','duration'],['school','school'],['total','total']]
+  .forEach(([a,b])=>$(a).value=x[b]??'');
+
+  $('paper').innerHTML=x.content||'';
+  $('paper').dir=x.direction||'rtl';
+
+  applyPage(x);
+  $('paper').style.background=
+    x.page&&x.page.background?x.page.background:'#fff';
+
+  teZoom=100;
+  $('paper').style.width='';
+  $('paper').style.zoom='1';
+
+  if($('zoomLabel')) $('zoomLabel').textContent='100%';
+  if($('zoomRange')) $('zoomRange').value=100;
+
+  showSection('workspace');
+  $('workspace').classList.add('immersive');
+  $('focusModeBtn').textContent='⤢ إنهاء ملء الشاشة';
+  $('saveStatus').textContent='تم فتح الاختبار — الحفظ التلقائي مفعّل';
+}
 function saveExam(){const x=currentExam();if(!x)return;x.name=$('examName').value.trim()||'اختبار بدون عنوان';['subject','grade','duration','school','total'].forEach(k=>x[k]=$(k).value);x.content=$('paper').innerHTML;x.direction=$('paper').dir||'rtl';x.updated=Date.now();if(persist()){$('saveStatus').textContent='✓ تم الحفظ على هذا الجهاز';renderRecent()}}
 function scheduleSave(){if(!$('workspace').classList.contains('hidden')){$('saveStatus').textContent='جارٍ الحفظ...';clearTimeout(saveTimer);saveTimer=setTimeout(saveExam,500)}}
 function runCommand(command,value=null){$('paper').focus();try{restoreSelection();document.execCommand(command,false,value)}catch(e){}scheduleSave()}
@@ -365,7 +393,14 @@ const teTabs={
 function teRenderTab(tab){teActiveTab=tab;document.querySelectorAll('[data-ribbon]').forEach(b=>b.classList.toggle('active',b.dataset.ribbon===tab));$('ribbonTools').innerHTML=teTabs[tab];teBindTab(tab)}
 function teInsert(html){$('paper').focus();restoreSelection();insertHTML(html)}
 function teToggleFocus(){const on=$('workspace').classList.toggle('immersive');$('focusModeBtn').textContent=on?'⤢ إنهاء ملء الشاشة':'⛶ ملء الشاشة';if(!on)saveExam();}
-function teApplyZoom(delta){teZoom=Math.max(50,Math.min(200,teZoom+delta));const p=$('paper');p.style.zoom=String(teZoom/100);p.style.width='100%';$('zoomLabel').textContent=teZoom+'%';}
+function teApplyZoom(delta){
+  teZoom=Math.max(50,Mathmin(200,teZoom+delta));
+  const p=$('paper');
+  p.style.width='';
+  p.style.zoom=String(teZoom/100);
+  $('zoomLabel').textContent=teZoom+'%';
+  if($('zoomRange')) $('zoomRange').value=teZoom;
+}
 function tePreview(){saveExam();const x=currentExam();if(!x)return;const html='<div class="preview-pages"><div class="preview-sheet" dir="'+$('paper').dir+'">'+$('paper').innerHTML+'</div></div><div class="row" style="justify-content:center;margin-top:10px"><button id="tePreviewPrint">طباعة / حفظ PDF</button><button class="light" id="tePreviewClose">إغلاق المعاينة</button></div>';openModal('معاينة الاختبار قبل الطباعة',html);$('tePreviewPrint').onclick=()=>{closeModal();window.print()};$('tePreviewClose').onclick=closeModal}
 function teInsertTextbox(kind='text'){const html=kind==='note'?'<div class="te-callout" contenteditable="true">اكتب الملاحظة هنا...</div><p></p>':'<div class="te-textbox" contenteditable="true">اكتب هنا...</div>';teInsert(html)}
 function teInsertShape(kind){const label=kind==='circle'?'نص داخل دائرة':kind==='diamond'?'معين':kind==='arrow'?'➜':'نص داخل الشكل';teInsert('<span class="te-shape '+kind+'" contenteditable="true">'+label+'</span>')}
@@ -377,7 +412,10 @@ function teBindTab(tab){const bind=(id,fn)=>{const el=$(id);if(el)el.onclick=fn}
  if(tab==='design'){const color=$('teColor'),fill=$('teFill'),stroke=$('teStroke');if(color)color.onchange=()=>runCommand('foreColor',color.value);if(fill)fill.onchange=()=>runCommand('hiliteColor',fill.value);if(stroke)stroke.onchange=()=>{const s=stroke.value;teInsert('<span style="border:2px solid '+s+';padding:4px">نص بإطار</span>')};bind('teBox',()=>teInsertShape('box'));bind('teCircle',()=>teInsertShape('circle'));bind('teDiamond',()=>teInsertShape('diamond'));bind('teArrow',()=>teInsertShape('arrow'));bind('teHighlight',()=>runCommand('hiliteColor',$('teFill').value));bind('tePageBg',()=>{const c=prompt('أدخل لون خلفية الورقة بصيغة HEX:','#fffdf5');if(c&&/^#[0-9a-f]{6}$/i.test(c)){$('paper').style.background=c;const x=currentExam();if(x){x.page=x.page||{};x.page.background=c;saveExam()}}})}
  if(tab==='math'){bind('teFraction',teFraction);bind('teCalc',teCalc);bind('teEquation',insertMath)}
  if(tab==='review'){bind('teCount',()=>{const t=$('paper').innerText;alert('عدد الكلمات تقريباً: '+(t.trim()?t.trim().split(/\\s+/).length:0)+'\\nعدد الحروف: '+t.length) });bind('teFind',()=>{const q=prompt('ابحث عن كلمة أو عبارة:');if(!q)return;const r=prompt('استبدالها بـ (اتركه فارغاً للبحث فقط):','');if(r!==null&&r!=='')$('paper').innerHTML=$('paper').innerHTML.split(q).join(escapeHTML(r));else alert($('paper').innerText.includes(q)?'تم العثور على النص.':'لم يتم العثور على النص.');scheduleSave()});bind('teSpell',()=>{ $('paper').setAttribute('spellcheck','true');alert('تم تفعيل التدقيق المتاح في لوحة مفاتيح ومتصفح الجهاز. قد تختلف تغطية العربية حسب الجهاز.')});bind('teComment',()=>{const v=prompt('اكتب ملاحظة للمراجعة:');if(v)teInsert('<span title="ملاحظة مراجعة" style="background:#fff2c6;border-bottom:1px dashed #a87927" contenteditable="true">['+escapeHTML(v)+']</span>')});bind('teSave',saveExam)}
- if(tab==='view'){bind('teFocus',teToggleFocus);bind('tePreview',tePreview);bind('teZoomReset',()=>{teZoom=100;$('paper').style.zoom='1';$('paper').style.width='100%';$('zoomLabel').textContent='100%'});bind('tePageSetup',pageSetup);bind('teGrid',()=>{$('paper').style.backgroundImage=$('paper').style.backgroundImage?'':'linear-gradient(#dce4ee55 1px,transparent 1px),linear-gradient(90deg,#dce4ee55 1px,transparent 1px)';$('paper').style.backgroundSize='20px 20px'});bind('teRuler',()=>{const p=$('paper');p.style.backgroundImage=p.style.backgroundImage?'':'linear-gradient(90deg,#c6a15b55 1px,transparent 1px)';p.style.backgroundSize='10mm 100%'})}
+ if(tab==='view'){bind('teFocus',teToggleFocus);bind('tePreview',tePreview);bind('teZoomReset',()=>{
+  teZoom=100;
+  teApplyZoom(0);
+}); bind('tePageSetup',pageSetup);bind('teGrid',()=>{$('paper').style.backgroundImage=$('paper').style.backgroundImage?'':'linear-gradient(#dce4ee55 1px,transparent 1px),linear-gradient(90deg,#dce4ee55 1px,transparent 1px)';$('paper').style.backgroundSize='20px 20px'});bind('teRuler',()=>{const p=$('paper');p.style.backgroundImage=p.style.backgroundImage?'':'linear-gradient(90deg,#c6a15b55 1px,transparent 1px)';p.style.backgroundSize='10mm 100%'})}
 }
 document.querySelectorAll('[data-ribbon]').forEach(b=>b.addEventListener('click',()=>teRenderTab(b.dataset.ribbon)));
 $('proFont').onchange=e=>{ $('paper').focus();restoreSelection();runCommand('fontName',e.target.value)};
